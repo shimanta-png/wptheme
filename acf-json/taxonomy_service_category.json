@@ -1,0 +1,33 @@
+{
+    "key": "taxonomy_service_category",
+    "title": "Service Categories",
+    "taxonomy": "service_category",
+    "object_type": [
+        "service"
+    ],
+    "menu_order": 0,
+    "active": true,
+    "labels": {
+        "name": "Service Categories",
+        "singular_name": "Service Category",
+        "menu_name": "Service Categories",
+        "add_new_item": "Add New Service Category",
+        "edit_item": "Edit Service Category"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "service-category",
+        "with_front": true,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "post_type_key",
+    "modified": 1797430000
+}

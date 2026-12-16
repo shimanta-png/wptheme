@@ -18,11 +18,13 @@ Read this before converting an HTML template into this theme. Companion plugin: 
 | Same on every page | Theme Options (`acf-json/group_global.json`), read with `wpt_option()` |
 | Same section + same content on several pages | `template-parts/sections/*.php` + Theme Options (see `faq.php`) |
 | Same design, different content | `template-parts/sections/*.php` + page fields (see `cta.php`, `inner-banner.php`) |
-| Repeating items with their own identity | CPT in `inc/post-types/` + section part (see `services-grid.php`) |
+| Repeating items with their own identity | CPT as `acf-json/post_type_{slug}.json` + section part (see `services-grid.php`) |
+| Categories / filters for those items | Taxonomy as `acf-json/taxonomy_{slug}.json` (see `taxonomy_service_category.json`) |
 | One page only | Field group located on that page template (see `group_about.json`) |
 | Navigation | WordPress menus |
 
 ## Code rules
+- Create **all** post types, taxonomies and field groups as ACF JSON in `acf-json/`. Never call `register_post_type()` or `register_taxonomy()` in PHP.
 - Keep the HTML markup, classes and IDs as they are, so the original CSS/JS keeps working.
 - `functions.php` only loads files. Assets go in `inc/enqueue.php`, copied into `assets/`. No relative `img/...` paths.
 - Page templates: `templates/tpl-{name}.php`. Load sections with `wpt_section('name')`.
@@ -38,6 +40,7 @@ Read this before converting an HTML template into this theme. Companion plugin: 
 theme-data.zip
 ├── site.json        {"front_page": "home", "posts_page": "blog"}
 ├── options.json     {"field_name": value, ...}
+├── terms.json       {"service_category": [{"slug": "design", "name": "Design", "description": "", "parent": "", "fields": {}}]}  (parents before children)
 ├── menus.json       {"primary_menu": {"name": "Header Menu", "items": [{"title": "About", "object": "page/about", "children": []}]}}
 ├── content/*.json   one object or an array of objects
 └── media/*          jpg, jpeg, png, gif, webp
@@ -54,6 +57,7 @@ A content item:
   "content": "",
   "excerpt": "",
   "menu_order": 0,
+  "terms": {"service_category": ["design"]},
   "featured_image": "@media:about.jpg",
   "fields": {
     "about_heading": "Who we are",
@@ -68,8 +72,9 @@ A content item:
 Tokens (must be the whole string value):
 - `@media:file.jpg` imports `media/file.jpg`, becomes the attachment ID
 - `@id:type/slug` becomes the post ID
+- `@term:taxonomy/slug` becomes the term ID
 - `@url:type/slug` becomes the permalink, `@url:home` the home URL
 
 Items are matched by `type` + `slug`. Existing items are skipped unless "Overwrite" is ticked.
 SVG files are not imported; keep SVG icons in the theme's `assets/`.
-Taxonomies/terms and WooCommerce product data are not handled by uploader v1.0.0.
+WooCommerce product data is not handled by uploader v1.1.0.
