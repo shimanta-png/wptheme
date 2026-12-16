@@ -1,0 +1,26 @@
+{
+    "key": "group_service",
+    "title": "Service Details",
+    "fields": [
+        {
+            "key": "field_service_service_icon",
+            "label": "Icon class",
+            "name": "service_icon",
+            "type": "text"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "service"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1797400000
+}

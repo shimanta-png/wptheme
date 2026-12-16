@@ -1,0 +1,32 @@
+{
+    "key": "group_contact",
+    "title": "Contact Page",
+    "fields": [
+        {
+            "key": "field_contact_contact_heading",
+            "label": "Heading",
+            "name": "contact_heading",
+            "type": "text"
+        },
+        {
+            "key": "field_contact_contact_form_shortcode",
+            "label": "Form Shortcode",
+            "name": "contact_form_shortcode",
+            "type": "text"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/tpl-contact.php"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1797400000
+}

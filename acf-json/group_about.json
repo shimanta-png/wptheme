@@ -1,0 +1,39 @@
+{
+    "key": "group_about",
+    "title": "About Page",
+    "fields": [
+        {
+            "key": "field_about_about_heading",
+            "label": "Heading",
+            "name": "about_heading",
+            "type": "text"
+        },
+        {
+            "key": "field_about_about_content",
+            "label": "Content",
+            "name": "about_content",
+            "type": "wysiwyg"
+        },
+        {
+            "key": "field_about_about_image",
+            "label": "Image",
+            "name": "about_image",
+            "type": "image",
+            "return_format": "id"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/tpl-about.php"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1797400000
+}

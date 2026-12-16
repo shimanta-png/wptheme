@@ -1,0 +1,73 @@
+{
+    "key": "group_home",
+    "title": "Home Page",
+    "fields": [
+        {
+            "key": "field_home_hero_title",
+            "label": "Hero Title",
+            "name": "hero_title",
+            "type": "text"
+        },
+        {
+            "key": "field_home_hero_text",
+            "label": "Hero Text",
+            "name": "hero_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_home_hero_button",
+            "label": "Hero Button",
+            "name": "hero_button",
+            "type": "link",
+            "return_format": "array"
+        },
+        {
+            "key": "field_home_hero_image",
+            "label": "Hero Image",
+            "name": "hero_image",
+            "type": "image",
+            "return_format": "id"
+        },
+        {
+            "key": "field_home_home_features",
+            "label": "Features",
+            "name": "home_features",
+            "type": "repeater",
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_home_home_features_icon",
+                    "label": "Icon class",
+                    "name": "icon",
+                    "type": "text"
+                },
+                {
+                    "key": "field_home_home_features_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text"
+                },
+                {
+                    "key": "field_home_home_features_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1797400000
+}
