@@ -19,9 +19,21 @@ function wpt_rows( $name, $post_id = false ) {
 	return is_array( $rows ) ? $rows : array();
 }
 
-/** Print an <img> from an attachment ID. */
+/** Attachment ID of the shared default image (created by WPTheme Data Uploader). 0 if not available. */
+function wpt_placeholder_id() {
+	$id = (int) get_option( 'wptheme_placeholder_id' );
+	return ( $id && wp_attachment_is_image( $id ) ) ? $id : 0;
+}
+
+/** The given image ID if it exists, otherwise the shared default image. */
+function wpt_image_id( $id ) {
+	return ( $id && wp_attachment_is_image( (int) $id ) ) ? (int) $id : wpt_placeholder_id();
+}
+
+/** Print an <img> from an attachment ID, falling back to the default image. */
 function wpt_image( $id, $class = 'img-fluid', $size = 'large' ) {
-	if ( $id ) echo wp_get_attachment_image( (int) $id, $size, false, array( 'class' => $class ) );
+	$id = wpt_image_id( $id );
+	if ( $id ) echo wp_get_attachment_image( $id, $size, false, array( 'class' => $class ) );
 }
 
 /** Print an <a> from an ACF link field (return format: array). */

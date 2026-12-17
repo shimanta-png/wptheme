@@ -8,7 +8,7 @@ if ( ! $q->have_posts() ) return;
 		<div class="owl-carousel testimonial-carousel">
 			<?php while ( $q->have_posts() ) : $q->the_post(); ?>
 				<div class="text-center px-3">
-					<?php if ( has_post_thumbnail() ) the_post_thumbnail( 'thumbnail', array( 'class' => 'rounded-circle testimonial-photo mx-auto mb-3' ) ); ?>
+					<?php wpt_image( get_post_thumbnail_id(), 'rounded-circle testimonial-photo mx-auto mb-3', 'thumbnail' ); ?>
 					<div class="lead"><?php the_content(); ?></div>
 					<h3 class="h6 mb-0"><?php the_title(); ?></h3>
 					<small class="text-primary"><?php echo esc_html( wpt_field( 'testimonial_role' ) ); ?></small>

@@ -4,7 +4,7 @@ Read this before converting an HTML template into this theme. Companion plugin: 
 
 ## Deliverables for each project
 1. `wptheme.zip`: the updated theme, including `acf-json/`.
-2. `theme-data.zip`: JSON files + images for the uploader. The plugin itself is never edited per project.
+2. `theme-data.zip`: JSON files only for the uploader, no images. The plugin itself is never edited per project.
 
 ## Workflow
 1. Read every HTML page fully, including its CSS/JS includes.
@@ -24,6 +24,7 @@ Read this before converting an HTML template into this theme. Companion plugin: 
 | Navigation | WordPress menus |
 
 ## Code rules
+- **Images:** every ACF image field and featured image uses `@media:placeholder`. Do not put content images from the HTML into the theme or the data zip. Print images with `wpt_image()`, or pass the ID through `wpt_image_id()`, so empty fields fall back to the default image.
 - Create **all** post types, taxonomies and field groups as ACF JSON in `acf-json/`. Never call `register_post_type()` or `register_taxonomy()` in PHP.
 - Keep the HTML markup, classes and IDs as they are, so the original CSS/JS keeps working.
 - `functions.php` only loads files. Assets go in `inc/enqueue.php`, copied into `assets/`. No relative `img/...` paths.
@@ -43,7 +44,7 @@ theme-data.zip
 ├── terms.json       {"service_category": [{"slug": "design", "name": "Design", "description": "", "parent": "", "fields": {}}]}  (parents before children)
 ├── menus.json       {"primary_menu": {"name": "Header Menu", "items": [{"title": "About", "object": "page/about", "children": []}]}}
 ├── content/*.json   one object or an array of objects
-└── media/*          jpg, jpeg, png, gif, webp
+(no media/ folder)
 ```
 
 A content item:
@@ -58,10 +59,10 @@ A content item:
   "excerpt": "",
   "menu_order": 0,
   "terms": {"service_category": ["design"]},
-  "featured_image": "@media:about.jpg",
+  "featured_image": "@media:placeholder",
   "fields": {
     "about_heading": "Who we are",
-    "about_image": "@media:about.jpg",
+    "about_image": "@media:placeholder",
     "some_button": {"title": "Contact", "url": "@url:page/contact", "target": ""},
     "some_repeater": [{"title": "Row 1"}, {"title": "Row 2"}],
     "some_post_object": "@id:service/web-design"
@@ -70,7 +71,7 @@ A content item:
 ```
 
 Tokens (must be the whole string value):
-- `@media:file.jpg` imports `media/file.jpg`, becomes the attachment ID
+- `@media:placeholder` becomes the ID of the shared default image, which the uploader downloads once
 - `@id:type/slug` becomes the post ID
 - `@term:taxonomy/slug` becomes the term ID
 - `@url:type/slug` becomes the permalink, `@url:home` the home URL

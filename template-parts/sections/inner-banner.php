@@ -1,6 +1,6 @@
 <?php
 $title = wpt_field( 'banner_title', false, get_the_title() );
-$img   = wpt_field( 'banner_image' );
+$img   = wpt_image_id( wpt_field( 'banner_image' ) );
 $url   = $img ? wp_get_attachment_image_url( $img, 'full' ) : '';
 ?>
 <section class="inner-banner text-white text-center py-5 bg-primary"<?php if ( $url ) echo ' style="background-image:url(' . esc_url( $url ) . ')"'; ?>>
