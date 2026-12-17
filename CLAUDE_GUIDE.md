@@ -2,52 +2,71 @@
 
 Read this before converting an HTML template into this theme. Companion plugin: `wptheme-data-uploader`.
 
-## Deliverables for each project
-1. `wptheme.zip`: the updated theme, including `acf-json/`.
-2. `theme-data.zip`: JSON files only for the uploader, no images. The plugin itself is never edited per project.
+## The most important rule
+Write the theme the way a WordPress developer writes it by hand. A developer must be able to open
+`front-page.php` or `templates/tpl-about.php`, read it top to bottom, and see the whole page.
+
+## Coding style
+- Page-specific sections are written **inline in the page template**, in the same order as the HTML,
+  each starting with a comment: `<!-- Hero Section -->`.
+- Set `$page_id = get_the_ID();` once and read fields with `get_field( 'field_name', $page_id )`.
+- Global fields: `get_field( 'field_name', 'option' )`. CPT fields: `get_field( 'field_name', $service->ID )`.
+- Declare a section's variables directly above that section's markup.
+- Image fields return an ID: `wp_get_attachment_image( $id, 'full' )`.
+- Link fields return an array: `$button['url']`, `$button['title']`.
+- Repeaters: `$items = get_field( ... );` then `if ( $items ) : foreach ( $items as $item ) :`.
+- Escape output: `esc_html`, `esc_url`, `esc_attr`, `wp_kses_post`.
+- Create a file in `template-parts/` **only** when a section is used on two or more pages. Include it
+  with its own explicit line: `get_template_part( 'template-parts/testimonials' );`
+
+## Do NOT
+- Wrap ACF or WordPress functions in custom helpers (`wpt_field()`, `wpt_image()`, `wpt_section()`, `wpt_bg()` etc.).
+- Loop over an array of section names to render a page.
+- Split a single-page section into its own template part.
+- Build render engines, section registries or config-driven templates.
+
+## Example
+```php
+<!-- About Section -->
+<?php
+$about_heading = get_field( 'about_heading', $page_id );
+$about_image   = get_field( 'about_image', $page_id );
+?>
+<section class="about-section">
+	<h2><?php echo esc_html( $about_heading ); ?></h2>
+	<?php if ( $about_image ) echo wp_get_attachment_image( $about_image, 'full' ); ?>
+</section>
+```
+
+## ACF
+- All field groups, CPTs and taxonomies are ACF JSON in `acf-json/`. No `register_post_type()` or `register_taxonomy()` in PHP.
+- **One field group per page template**, with **one tab per section**, tabs in the same order as the page.
+- A shared section with per-page content (banner, CTA) gets its tab in each page's group, with the same field names.
+- A shared section with the same content everywhere goes in Theme Options (`group_global.json`).
+- Field keys are unique: `field_{group}_{name}`. Image fields return **ID**, link fields return **array**.
+
+## Images
+Every ACF image field and featured image is `@media:placeholder` in the data JSON. The uploader downloads
+the default image once and reuses its ID. No content images in the theme or the data zip.
 
 ## Workflow
 1. Read every HTML page fully, including its CSS/JS includes.
-2. Send the developer a mapping table (pages, shared sections, CPTs, global fields) and wait for approval.
-3. Build the theme, then the data zip.
-4. Test: import on a clean WordPress, open every page, compare with the HTML, check debug.log.
-
-## Where content goes
-| Found in the HTML | Implementation |
-|---|---|
-| Same on every page | Theme Options (`acf-json/group_global.json`), read with `wpt_option()` |
-| Same section + same content on several pages | `template-parts/sections/*.php` + Theme Options (see `faq.php`) |
-| Same design, different content | `template-parts/sections/*.php` + page fields (see `cta.php`, `inner-banner.php`) |
-| Repeating items with their own identity | CPT as `acf-json/post_type_{slug}.json` + section part (see `services-grid.php`) |
-| Categories / filters for those items | Taxonomy as `acf-json/taxonomy_{slug}.json` (see `taxonomy_service_category.json`) |
-| One page only | Field group located on that page template (see `group_about.json`) |
-| Navigation | WordPress menus |
-
-## Code rules
-- **Images:** every ACF image field and featured image uses `@media:placeholder`. Do not put content images from the HTML into the theme or the data zip. Print images with `wpt_image()`, or pass the ID through `wpt_image_id()`, so empty fields fall back to the default image.
-- Create **all** post types, taxonomies and field groups as ACF JSON in `acf-json/`. Never call `register_post_type()` or `register_taxonomy()` in PHP.
-- Keep the HTML markup, classes and IDs as they are, so the original CSS/JS keeps working.
-- `functions.php` only loads files. Assets go in `inc/enqueue.php`, copied into `assets/`. No relative `img/...` paths.
-- Page templates: `templates/tpl-{name}.php`. Load sections with `wpt_section('name')`.
-- Read fields with `wpt_field()`, `wpt_option()`, `wpt_rows()`. Escape all output.
-- Image fields return **ID**. Link fields return **array**.
-- Field keys are stable and unique (`field_{group}_{name}`). Never rename a key on an existing site.
-- Top-level field names must be unique among all groups that appear on the same edit screen.
-- Bump `modified` in a field group JSON whenever it changes.
-- Add the location rule for every new page template to each shared group it uses (e.g. `group_banner.json`).
+2. Show the developer a mapping (pages, sections/tabs, shared parts, Theme Options, CPTs, taxonomies, menus) and wait for approval.
+3. Build the theme, keeping the original HTML markup, classes and IDs. Assets go in `assets/` and `inc/enqueue.php`.
+4. Build `theme-data.zip` (JSON only). The plugin itself is not edited per project.
+5. Test: import on a clean WordPress, open every page, compare with the HTML, check debug.log.
 
 ## Data zip format
 ```
 theme-data.zip
 ├── site.json        {"front_page": "home", "posts_page": "blog"}
-├── options.json     {"field_name": value, ...}
-├── terms.json       {"service_category": [{"slug": "design", "name": "Design", "description": "", "parent": "", "fields": {}}]}  (parents before children)
+├── options.json     {"field_name": value}
+├── terms.json       {"service_category": [{"slug": "design", "name": "Design", "description": "", "parent": "", "fields": {}}]}
 ├── menus.json       {"primary_menu": {"name": "Header Menu", "items": [{"title": "About", "object": "page/about", "children": []}]}}
-├── content/*.json   one object or an array of objects
-(no media/ folder)
+└── content/*.json   one object or an array of objects
 ```
 
-A content item:
+A content item (tabs do not appear in the data, only field names):
 ```json
 {
   "type": "page",
@@ -58,24 +77,17 @@ A content item:
   "content": "",
   "excerpt": "",
   "menu_order": 0,
-  "terms": {"service_category": ["design"]},
   "featured_image": "@media:placeholder",
+  "terms": {},
   "fields": {
     "about_heading": "Who we are",
     "about_image": "@media:placeholder",
     "some_button": {"title": "Contact", "url": "@url:page/contact", "target": ""},
-    "some_repeater": [{"title": "Row 1"}, {"title": "Row 2"}],
-    "some_post_object": "@id:service/web-design"
+    "some_repeater": [{"title": "Row 1"}, {"title": "Row 2"}]
   }
 }
 ```
 
-Tokens (must be the whole string value):
-- `@media:placeholder` becomes the ID of the shared default image, which the uploader downloads once
-- `@id:type/slug` becomes the post ID
-- `@term:taxonomy/slug` becomes the term ID
-- `@url:type/slug` becomes the permalink, `@url:home` the home URL
-
+Tokens (whole string value): `@media:placeholder`, `@id:type/slug`, `@term:taxonomy/slug`, `@url:type/slug`, `@url:home`.
 Items are matched by `type` + `slug`. Existing items are skipped unless "Overwrite" is ticked.
-SVG files are not imported; keep SVG icons in the theme's `assets/`.
-WooCommerce product data is not handled by uploader v1.1.0.
+WooCommerce product data is not handled by the uploader.

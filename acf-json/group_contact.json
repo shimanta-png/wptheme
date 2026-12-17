@@ -3,6 +3,37 @@
     "title": "Contact Page",
     "fields": [
         {
+            "key": "field_contact_tab_banner",
+            "label": "Banner",
+            "name": "",
+            "type": "tab"
+        },
+        {
+            "key": "field_contact_banner_title",
+            "label": "Title",
+            "name": "banner_title",
+            "type": "text"
+        },
+        {
+            "key": "field_contact_banner_text",
+            "label": "Text",
+            "name": "banner_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_contact_banner_image",
+            "label": "Background Image",
+            "name": "banner_image",
+            "type": "image",
+            "return_format": "id"
+        },
+        {
+            "key": "field_contact_tab_contact",
+            "label": "Contact",
+            "name": "",
+            "type": "tab"
+        },
+        {
             "key": "field_contact_contact_heading",
             "label": "Heading",
             "name": "contact_heading",
@@ -24,7 +55,7 @@
             }
         ]
     ],
-    "menu_order": 5,
+    "menu_order": 0,
     "position": "normal",
     "style": "default",
     "active": true,

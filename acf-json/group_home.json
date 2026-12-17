@@ -3,30 +3,42 @@
     "title": "Home Page",
     "fields": [
         {
+            "key": "field_home_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "type": "tab"
+        },
+        {
             "key": "field_home_hero_title",
-            "label": "Hero Title",
+            "label": "Title",
             "name": "hero_title",
             "type": "text"
         },
         {
             "key": "field_home_hero_text",
-            "label": "Hero Text",
+            "label": "Text",
             "name": "hero_text",
             "type": "textarea"
         },
         {
             "key": "field_home_hero_button",
-            "label": "Hero Button",
+            "label": "Button",
             "name": "hero_button",
             "type": "link",
             "return_format": "array"
         },
         {
             "key": "field_home_hero_image",
-            "label": "Hero Image",
+            "label": "Image",
             "name": "hero_image",
             "type": "image",
             "return_format": "id"
+        },
+        {
+            "key": "field_home_tab_features",
+            "label": "Features",
+            "name": "",
+            "type": "tab"
         },
         {
             "key": "field_home_home_features",
@@ -54,6 +66,31 @@
                     "type": "textarea"
                 }
             ]
+        },
+        {
+            "key": "field_home_tab_call_to_action",
+            "label": "Call To Action",
+            "name": "",
+            "type": "tab"
+        },
+        {
+            "key": "field_home_cta_heading",
+            "label": "Heading",
+            "name": "cta_heading",
+            "type": "text"
+        },
+        {
+            "key": "field_home_cta_text",
+            "label": "Text",
+            "name": "cta_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_home_cta_button",
+            "label": "Button",
+            "name": "cta_button",
+            "type": "link",
+            "return_format": "array"
         }
     ],
     "location": [

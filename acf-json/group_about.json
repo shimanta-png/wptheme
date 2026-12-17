@@ -3,6 +3,37 @@
     "title": "About Page",
     "fields": [
         {
+            "key": "field_about_tab_banner",
+            "label": "Banner",
+            "name": "",
+            "type": "tab"
+        },
+        {
+            "key": "field_about_banner_title",
+            "label": "Title",
+            "name": "banner_title",
+            "type": "text"
+        },
+        {
+            "key": "field_about_banner_text",
+            "label": "Text",
+            "name": "banner_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_about_banner_image",
+            "label": "Background Image",
+            "name": "banner_image",
+            "type": "image",
+            "return_format": "id"
+        },
+        {
+            "key": "field_about_tab_introduction",
+            "label": "Introduction",
+            "name": "",
+            "type": "tab"
+        },
+        {
             "key": "field_about_about_heading",
             "label": "Heading",
             "name": "about_heading",
@@ -31,7 +62,7 @@
             }
         ]
     ],
-    "menu_order": 5,
+    "menu_order": 0,
     "position": "normal",
     "style": "default",
     "active": true,

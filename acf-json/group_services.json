@@ -1,0 +1,70 @@
+{
+    "key": "group_services",
+    "title": "Services Page",
+    "fields": [
+        {
+            "key": "field_services_tab_banner",
+            "label": "Banner",
+            "name": "",
+            "type": "tab"
+        },
+        {
+            "key": "field_services_banner_title",
+            "label": "Title",
+            "name": "banner_title",
+            "type": "text"
+        },
+        {
+            "key": "field_services_banner_text",
+            "label": "Text",
+            "name": "banner_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_services_banner_image",
+            "label": "Background Image",
+            "name": "banner_image",
+            "type": "image",
+            "return_format": "id"
+        },
+        {
+            "key": "field_services_tab_call_to_action",
+            "label": "Call To Action",
+            "name": "",
+            "type": "tab"
+        },
+        {
+            "key": "field_services_cta_heading",
+            "label": "Heading",
+            "name": "cta_heading",
+            "type": "text"
+        },
+        {
+            "key": "field_services_cta_text",
+            "label": "Text",
+            "name": "cta_text",
+            "type": "textarea"
+        },
+        {
+            "key": "field_services_cta_button",
+            "label": "Button",
+            "name": "cta_button",
+            "type": "link",
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/tpl-services.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "active": true,
+    "modified": 1797400000
+}
